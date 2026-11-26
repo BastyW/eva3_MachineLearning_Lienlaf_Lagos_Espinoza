@@ -1,0 +1,11 @@
+
+===== Ejecución 2026-11-24T23:33:49 =====
+Imágenes encontradas: 54303
+Calculando MD5 y dHash (paralelo)...
+Conflictos de etiqueta eliminados: 0 hashes | copias exactas eliminadas: 21 | imágenes finales: 54282
+Grupos: 54280 | grupos con >1 imagen: 2 (4 imágenes) | grupo máx: 2
+dHash compartido entre clases distintas (solo informativo): 0
+Verificación anti-fuga OK: ninguna ruta, MD5, dHash ni grupo se repite entre particiones.
+Partición: {'train': 37977, 'val': 8154, 'test': 8151, 'pct_train': 69.96, 'pct_val': 15.02, 'pct_test': 15.02}
+Normalización (solo train): {'mean': [0.467, 0.4896, 0.4108], 'std': [0.1899, 0.1644, 0.2089], 'calculado_sobre': 'train (37977 imágenes) a 128x128'}
+  figura -> outputs\figures\04_aumento_datos.png

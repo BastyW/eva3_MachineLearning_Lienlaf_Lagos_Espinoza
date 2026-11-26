@@ -1,0 +1,7 @@
+
+===== Ejecución 2026-11-24T23:28:08 =====
+ZIP ya descargado: C:\Users\basty\Desktop\Trabajos\8vo_semestre\ML\eva3_MachineLearning\data\plantvillage.zip (868 MB)
+SHA-256 del ZIP: ac3432453984d02a86197987e775a5429d0d59e7cc7c35bcf5a8f50349b90ff0
+Extrayendo en C:\Users\basty\Desktop\Trabajos\8vo_semestre\ML\eva3_MachineLearning\data\raw ...
+Excluida carpeta 'Background_without_leaves' (1143 imágenes), igual que TFDS.
+Clases: 38 | Imágenes: 54303

@@ -1,0 +1,16 @@
+{
+  "entorno": {
+    "fecha": "2026-11-25T00:31:04",
+    "python": "3.13.1",
+    "plataforma": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "cuda_disponible": true,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "cuda": "12.8",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "test_imagenes": 8151
+}

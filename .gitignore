@@ -1,0 +1,14 @@
+# Dataset descargado (1,8 GB): se obtiene con 01_descargar_datos.py
+data/
+
+# Entorno virtual: se recrea con requirements.txt (README, sección 2)
+.venv/
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Entregables locales que no van al repositorio
+*.zip
+*.docx
+~$*

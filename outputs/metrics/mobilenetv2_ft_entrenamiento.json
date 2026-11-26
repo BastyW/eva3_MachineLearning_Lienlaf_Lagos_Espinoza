@@ -1,0 +1,18 @@
+{
+  "tiempo_fase1_min": 5.37,
+  "tiempo_fase2_min": 10.85,
+  "epocas_fase1": 5,
+  "epocas_fase2": 12,
+  "mejor_epoca": {
+    "epoch": 17,
+    "phase": "fine-tuning",
+    "lr": 2.5e-05,
+    "train_loss": 0.011323565548979803,
+    "train_acc": 0.9963398899333807,
+    "val_loss": 0.013820471082595199,
+    "val_acc": 0.9955849889624724,
+    "val_f1_macro": 0.994254842895109,
+    "seconds": 57.4,
+    "best": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "CNN propia (desde cero)": {
+    "F1 macro >= 0.9": true,
+    "recall mínimo por clase >= 0.8": true,
+    "recall sana-vs-enferma >= 0.95": true
+  },
+  "MobileNetV2 + fine-tuning": {
+    "F1 macro >= 0.9": true,
+    "recall mínimo por clase >= 0.8": true,
+    "recall sana-vs-enferma >= 0.95": true
+  }
+}

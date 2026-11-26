@@ -1,0 +1,36 @@
+capa,tipo,salida,parametros
+features.0.0,Conv2d,"(32, 128, 128)",864
+features.0.1,BatchNorm2d,"(32, 128, 128)",64
+features.0.2,ReLU,"(32, 128, 128)",0
+features.0.3,Conv2d,"(32, 128, 128)",9216
+features.0.4,BatchNorm2d,"(32, 128, 128)",64
+features.0.5,ReLU,"(32, 128, 128)",0
+features.0.6,MaxPool2d,"(32, 64, 64)",0
+features.1.0,Conv2d,"(64, 64, 64)",18432
+features.1.1,BatchNorm2d,"(64, 64, 64)",128
+features.1.2,ReLU,"(64, 64, 64)",0
+features.1.3,Conv2d,"(64, 64, 64)",36864
+features.1.4,BatchNorm2d,"(64, 64, 64)",128
+features.1.5,ReLU,"(64, 64, 64)",0
+features.1.6,MaxPool2d,"(64, 32, 32)",0
+features.2.0,Conv2d,"(128, 32, 32)",73728
+features.2.1,BatchNorm2d,"(128, 32, 32)",256
+features.2.2,ReLU,"(128, 32, 32)",0
+features.2.3,Conv2d,"(128, 32, 32)",147456
+features.2.4,BatchNorm2d,"(128, 32, 32)",256
+features.2.5,ReLU,"(128, 32, 32)",0
+features.2.6,MaxPool2d,"(128, 16, 16)",0
+features.3.0,Conv2d,"(256, 16, 16)",294912
+features.3.1,BatchNorm2d,"(256, 16, 16)",512
+features.3.2,ReLU,"(256, 16, 16)",0
+features.3.3,Conv2d,"(256, 16, 16)",589824
+features.3.4,BatchNorm2d,"(256, 16, 16)",512
+features.3.5,ReLU,"(256, 16, 16)",0
+features.3.6,MaxPool2d,"(256, 8, 8)",0
+pool,AdaptiveAvgPool2d,"(256, 1, 1)",0
+classifier.0,Flatten,"(256,)",0
+classifier.1,Dropout,"(256,)",0
+classifier.2,Linear,"(128,)",32896
+classifier.3,ReLU,"(128,)",0
+classifier.4,Dropout,"(128,)",0
+classifier.5,Linear,"(38,)",4902

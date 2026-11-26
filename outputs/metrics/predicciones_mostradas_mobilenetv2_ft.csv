@@ -1,0 +1,13 @@
+,path,label,mobilenetv2_ft_pred,mobilenetv2_ft_conf,mobilenetv2_ft_correcta
+6708,Tomato___Spider_mites Two-spotted_spider_mite/image (178).JPG,Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Spider_mites Two-spotted_spider_mite,1.0,True
+3283,Peach___Bacterial_spot/image (660).JPG,Peach___Bacterial_spot,Peach___Bacterial_spot,1.0,True
+1497,Corn___healthy/image (640).jpg,Corn___healthy,Corn___healthy,1.0,True
+7551,Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (4135).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Tomato_Yellow_Leaf_Curl_Virus,1.0,True
+6370,Tomato___Septoria_leaf_spot/image (1233).JPG,Tomato___Septoria_leaf_spot,Tomato___Septoria_leaf_spot,1.0,True
+5245,Strawberry___Leaf_scorch/image (357).JPG,Strawberry___Leaf_scorch,Strawberry___Leaf_scorch,1.0,True
+5987,Tomato___Late_blight/image (1605).JPG,Tomato___Late_blight,Tomato___healthy,1.0,False
+7008,Tomato___Target_Spot/image (721).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.5979,False
+879,Cherry___healthy/image (21).JPG,Cherry___healthy,Soybean___healthy,0.6521,False
+1072,Corn___Common_rust/image (1049).JPG,Corn___Common_rust,Corn___Northern_Leaf_Blight,0.9705,False
+1386,Corn___Northern_Leaf_Blight/image (961).JPG,Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,0.7653,False
+5990,Tomato___Late_blight/image (1625).JPG,Tomato___Late_blight,Tomato___healthy,0.7168,False

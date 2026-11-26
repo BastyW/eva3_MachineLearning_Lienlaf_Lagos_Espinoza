@@ -1,0 +1,42 @@
+{
+  "modelo": "mobilenetv2_ft",
+  "base": "torchvision mobilenet_v2 IMAGENET1K_V2",
+  "semilla": 42,
+  "config": {
+    "img_size": 224,
+    "batch_size": 64,
+    "dropout": 0.3,
+    "weight_decay": 0.0001,
+    "frozen_epochs": 5,
+    "frozen_lr": 0.001,
+    "ft_epochs": 12,
+    "ft_lr": 0.0001,
+    "ft_unfreeze_from": 14,
+    "patience": 4
+  },
+  "normalizacion": "ImageNet",
+  "parametros_fase1": {
+    "total": 2272550,
+    "entrenables": 48678
+  },
+  "parametros_fase2": {
+    "total": 2272550,
+    "entrenables": 1730022
+  },
+  "perdida": "CrossEntropyLoss",
+  "optimizador": "AdamW",
+  "scheduler_fase2": "ReduceLROnPlateau(max F1 val, factor 0.5, patience 1)",
+  "entorno": {
+    "fecha": "2026-11-25T00:26:31",
+    "python": "3.13.1",
+    "plataforma": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "cuda_disponible": true,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "cuda": "12.8",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  }
+}

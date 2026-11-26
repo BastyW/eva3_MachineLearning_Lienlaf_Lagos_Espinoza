@@ -1,0 +1,11 @@
+clase_real,clase_predicha,imagenes,pct_de_la_clase_real,mismo_cultivo
+Tomato___Early_blight,Tomato___Target_Spot,10,6.67,True
+Grape___Esca_(Black_Measles),Grape___Black_rot,8,3.85,True
+Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,8,3.79,True
+Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,7,4.73,True
+Apple___Black_rot,Peach___Bacterial_spot,5,5.38,False
+Corn___Cercospora_leaf_spot Gray_leaf_spot,Corn___Northern_Leaf_Blight,5,6.49,True
+Tomato___Early_blight,Tomato___Late_blight,5,3.33,True
+Tomato___Leaf_Mold,Tomato___Spider_mites Two-spotted_spider_mite,4,2.8,True
+Cherry___healthy,Grape___healthy,3,2.34,False
+Tomato___Septoria_leaf_spot,Tomato___Bacterial_spot,3,1.13,True

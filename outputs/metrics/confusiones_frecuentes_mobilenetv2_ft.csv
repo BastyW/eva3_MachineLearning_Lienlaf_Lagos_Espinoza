@@ -1,0 +1,11 @@
+clase_real,clase_predicha,imagenes,pct_de_la_clase_real,mismo_cultivo
+Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,7,4.73,True
+Corn___Cercospora_leaf_spot Gray_leaf_spot,Corn___Northern_Leaf_Blight,5,6.49,True
+Tomato___Early_blight,Tomato___Late_blight,2,1.33,True
+Strawberry___Leaf_scorch,Tomato___Late_blight,2,1.2,False
+Tomato___Late_blight,Tomato___healthy,2,0.7,True
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Target_Spot,2,0.79,True
+Cherry___healthy,Soybean___healthy,1,0.78,False
+Cherry___Powdery_mildew,Apple___healthy,1,0.63,False
+Apple___Apple_scab,Apple___healthy,1,1.05,True
+Corn___Cercospora_leaf_spot Gray_leaf_spot,Corn___healthy,1,1.3,True

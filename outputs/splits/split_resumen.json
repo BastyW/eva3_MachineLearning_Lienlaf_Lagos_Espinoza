@@ -1,0 +1,19 @@
+{
+  "train": 37977,
+  "val": 8154,
+  "test": 8151,
+  "pct_train": 69.96,
+  "pct_val": 15.02,
+  "pct_test": 15.02,
+  "total": 54282,
+  "semilla": 42,
+  "ratios_objetivo": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "copias_exactas_eliminadas": 21,
+  "hashes_con_conflicto": 0,
+  "grupos": 54280,
+  "grupos_multi_imagen": 2
+}

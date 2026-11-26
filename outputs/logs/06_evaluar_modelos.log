@@ -1,0 +1,116 @@
+
+===== Ejecución 2026-11-25T00:26:43 =====
+Conjunto de prueba: 8151 imágenes (no usado en entrenamiento ni selección)
+
+== CNN propia (desde cero) ==
+Confusiones más frecuentes:
+                                clase_real                                clase_predicha  imagenes  pct_de_la_clase_real  mismo_cultivo
+                     Tomato___Early_blight                          Tomato___Target_Spot        10                  6.67           True
+              Grape___Esca_(Black_Measles)                             Grape___Black_rot         8                  3.85           True
+                      Tomato___Target_Spot Tomato___Spider_mites Two-spotted_spider_mite         8                  3.79           True
+               Corn___Northern_Leaf_Blight    Corn___Cercospora_leaf_spot Gray_leaf_spot         7                  4.73           True
+                         Apple___Black_rot                        Peach___Bacterial_spot         5                  5.38          False
+Corn___Cercospora_leaf_spot Gray_leaf_spot                   Corn___Northern_Leaf_Blight         5                  6.49           True
+                     Tomato___Early_blight                          Tomato___Late_blight         5                  3.33           True
+                        Tomato___Leaf_Mold Tomato___Spider_mites Two-spotted_spider_mite         4                  2.80           True
+                          Cherry___healthy                               Grape___healthy         3                  2.34          False
+               Tomato___Septoria_leaf_spot                       Tomato___Bacterial_spot         3                  1.13           True
+  figura -> outputs\figures\07_matriz_confusion_cnn_propia.png
+
+== MobileNetV2 + fine-tuning ==
+Confusiones más frecuentes:
+                                   clase_real                             clase_predicha  imagenes  pct_de_la_clase_real  mismo_cultivo
+                  Corn___Northern_Leaf_Blight Corn___Cercospora_leaf_spot Gray_leaf_spot         7                  4.73           True
+   Corn___Cercospora_leaf_spot Gray_leaf_spot                Corn___Northern_Leaf_Blight         5                  6.49           True
+                        Tomato___Early_blight                       Tomato___Late_blight         2                  1.33           True
+                     Strawberry___Leaf_scorch                       Tomato___Late_blight         2                  1.20          False
+                         Tomato___Late_blight                           Tomato___healthy         2                  0.70           True
+Tomato___Spider_mites Two-spotted_spider_mite                       Tomato___Target_Spot         2                  0.79           True
+                             Cherry___healthy                          Soybean___healthy         1                  0.78          False
+                      Cherry___Powdery_mildew                            Apple___healthy         1                  0.63          False
+                           Apple___Apple_scab                            Apple___healthy         1                  1.05           True
+   Corn___Cercospora_leaf_spot Gray_leaf_spot                             Corn___healthy         1                  1.30           True
+  figura -> outputs\figures\08_matriz_confusion_mobilenetv2_ft.png
+
+== Comparación ==
+modelo                    CNN propia (desde cero)                   MobileNetV2 + fine-tuning
+resolucion                                128x128                                     224x224
+parametros                                1211014                                     2272550
+tamano_mb                                     4.9                                         9.3
+epoca_seleccionada                             29                                          17
+val_f1_macro                                0.987                                      0.9943
+test_accuracy                               0.985                                      0.9957
+test_precision_macro                       0.9809                                      0.9933
+test_recall_macro                          0.9783                                      0.9927
+test_f1_macro                              0.9793                                       0.993
+test_f1_weighted                            0.985                                      0.9957
+recall_minimo_clase                          0.88                                      0.9221
+clase_recall_minimo         Tomato___Early_blight  Corn___Cercospora_leaf_spot Gray_leaf_spot
+errores                                       122                                          35
+sana_vs_enferma_recall                      0.999                                      0.9988
+sana_vs_enferma_precision                  0.9993                                         1.0
+gpu_img_por_s                                 552                                         361
+cpu_ms_por_img                               6.99                                       13.46
+
+Criterios de éxito: {'CNN propia (desde cero)': {'F1 macro >= 0.9': True, 'recall mínimo por clase >= 0.8': np.True_, 'recall sana-vs-enferma >= 0.95': True}, 'MobileNetV2 + fine-tuning': {'F1 macro >= 0.9': True, 'recall mínimo por clase >= 0.8': np.True_, 'recall sana-vs-enferma >= 0.95': True}}
+  figura -> outputs\figures\09_f1_por_clase.png
+  figura -> outputs\figures\10_predicciones_cnn_propia.png
+  figura -> outputs\figures\11_predicciones_mobilenetv2_ft.png
+
+===== Ejecución 2026-11-25T00:29:14 =====
+Conjunto de prueba: 8151 imágenes (no usado en entrenamiento ni selección)
+
+== CNN propia (desde cero) ==
+Confusiones más frecuentes:
+                                clase_real                                clase_predicha  imagenes  pct_de_la_clase_real  mismo_cultivo
+                     Tomato___Early_blight                          Tomato___Target_Spot        10                  6.67           True
+              Grape___Esca_(Black_Measles)                             Grape___Black_rot         8                  3.85           True
+                      Tomato___Target_Spot Tomato___Spider_mites Two-spotted_spider_mite         8                  3.79           True
+               Corn___Northern_Leaf_Blight    Corn___Cercospora_leaf_spot Gray_leaf_spot         7                  4.73           True
+                         Apple___Black_rot                        Peach___Bacterial_spot         5                  5.38          False
+Corn___Cercospora_leaf_spot Gray_leaf_spot                   Corn___Northern_Leaf_Blight         5                  6.49           True
+                     Tomato___Early_blight                          Tomato___Late_blight         5                  3.33           True
+                        Tomato___Leaf_Mold Tomato___Spider_mites Two-spotted_spider_mite         4                  2.80           True
+                          Cherry___healthy                               Grape___healthy         3                  2.34          False
+               Tomato___Septoria_leaf_spot                       Tomato___Bacterial_spot         3                  1.13           True
+  figura -> outputs\figures\07_matriz_confusion_cnn_propia.png
+
+== MobileNetV2 + fine-tuning ==
+Confusiones más frecuentes:
+                                   clase_real                             clase_predicha  imagenes  pct_de_la_clase_real  mismo_cultivo
+                  Corn___Northern_Leaf_Blight Corn___Cercospora_leaf_spot Gray_leaf_spot         7                  4.73           True
+   Corn___Cercospora_leaf_spot Gray_leaf_spot                Corn___Northern_Leaf_Blight         5                  6.49           True
+                        Tomato___Early_blight                       Tomato___Late_blight         2                  1.33           True
+                     Strawberry___Leaf_scorch                       Tomato___Late_blight         2                  1.20          False
+                         Tomato___Late_blight                           Tomato___healthy         2                  0.70           True
+Tomato___Spider_mites Two-spotted_spider_mite                       Tomato___Target_Spot         2                  0.79           True
+                             Cherry___healthy                          Soybean___healthy         1                  0.78          False
+                      Cherry___Powdery_mildew                            Apple___healthy         1                  0.63          False
+                           Apple___Apple_scab                            Apple___healthy         1                  1.05           True
+   Corn___Cercospora_leaf_spot Gray_leaf_spot                             Corn___healthy         1                  1.30           True
+  figura -> outputs\figures\08_matriz_confusion_mobilenetv2_ft.png
+
+== Comparación ==
+modelo                    CNN propia (desde cero)                   MobileNetV2 + fine-tuning
+resolucion                                128x128                                     224x224
+parametros                                1211014                                     2272550
+tamano_mb                                     4.9                                         9.3
+epoca_seleccionada                             29                                          17
+val_f1_macro                                0.987                                      0.9943
+test_accuracy                               0.985                                      0.9957
+test_precision_macro                       0.9809                                      0.9933
+test_recall_macro                          0.9783                                      0.9927
+test_f1_macro                              0.9793                                       0.993
+test_f1_weighted                            0.985                                      0.9957
+recall_minimo_clase                          0.88                                      0.9221
+clase_recall_minimo         Tomato___Early_blight  Corn___Cercospora_leaf_spot Gray_leaf_spot
+errores                                       122                                          35
+sana_vs_enferma_recall                      0.999                                      0.9988
+sana_vs_enferma_precision                  0.9993                                         1.0
+gpu_img_por_s                                1377                                         258
+cpu_ms_por_img                               8.73                                        15.0
+
+Criterios de éxito: {'CNN propia (desde cero)': {'F1 macro >= 0.9': True, 'recall mínimo por clase >= 0.8': True, 'recall sana-vs-enferma >= 0.95': True}, 'MobileNetV2 + fine-tuning': {'F1 macro >= 0.9': True, 'recall mínimo por clase >= 0.8': True, 'recall sana-vs-enferma >= 0.95': True}}
+  figura -> outputs\figures\09_f1_por_clase.png
+  figura -> outputs\figures\10_predicciones_cnn_propia.png
+  figura -> outputs\figures\11_predicciones_mobilenetv2_ft.png

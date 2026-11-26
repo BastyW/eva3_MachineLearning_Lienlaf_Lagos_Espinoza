@@ -1,0 +1,16 @@
+{
+  "tiempo_min": 34.68,
+  "mejor_epoca": {
+    "epoch": 29,
+    "phase": "desde cero",
+    "lr": 0.001,
+    "train_loss": 0.09119858812889688,
+    "train_acc": 0.9714037443715934,
+    "val_loss": 0.03704860386850305,
+    "val_acc": 0.9890851116016679,
+    "val_f1_macro": 0.9869947022932424,
+    "seconds": 106.6,
+    "best": true
+  },
+  "epocas_ejecutadas": 30
+}

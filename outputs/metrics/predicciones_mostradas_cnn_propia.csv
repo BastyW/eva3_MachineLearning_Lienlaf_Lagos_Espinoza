@@ -1,0 +1,13 @@
+,path,label,cnn_propia_pred,cnn_propia_conf,cnn_propia_correcta
+5317,Strawberry___Leaf_scorch/image (756).JPG,Strawberry___Leaf_scorch,Strawberry___Leaf_scorch,1.0,True
+6309,Tomato___Leaf_Mold/image (886).JPG,Tomato___Leaf_Mold,Tomato___Leaf_Mold,1.0,True
+3525,"Pepper,_bell___Bacterial_spot/image (862).JPG","Pepper,_bell___Bacterial_spot","Pepper,_bell___Bacterial_spot",0.836,True
+7008,Tomato___Target_Spot/image (721).JPG,Tomato___Target_Spot,Tomato___Target_Spot,0.7151,True
+3572,"Pepper,_bell___healthy/image (113).JPG","Pepper,_bell___healthy","Pepper,_bell___healthy",1.0,True
+728,Cherry___Powdery_mildew/image (231).JPG,Cherry___Powdery_mildew,Cherry___Powdery_mildew,0.9855,True
+5987,Tomato___Late_blight/image (1605).JPG,Tomato___Late_blight,Tomato___healthy,0.9999,False
+4470,Soybean___healthy/image (2848).JPG,Soybean___healthy,Apple___healthy,0.6531,False
+7882,Tomato___Tomato_mosaic_virus/image (250).JPG,Tomato___Tomato_mosaic_virus,Tomato___Spider_mites Two-spotted_spider_mite,0.6149,False
+5871,Tomato___Early_blight/image (828).JPG,Tomato___Early_blight,Tomato___Target_Spot,0.9339,False
+6246,Tomato___Leaf_Mold/image (496).JPG,Tomato___Leaf_Mold,Tomato___Spider_mites Two-spotted_spider_mite,0.9937,False
+7000,Tomato___Target_Spot/image (679).JPG,Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,0.5799,False

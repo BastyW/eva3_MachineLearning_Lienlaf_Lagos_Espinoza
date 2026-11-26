@@ -1,0 +1,86 @@
+
+===== Ejecución 2026-11-24T23:35:02 =====
+PlantCNN(
+  (features): Sequential(
+    (0): Sequential(
+      (0): Conv2d(3, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+      (6): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+    (1): Sequential(
+      (0): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+      (6): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+    (2): Sequential(
+      (0): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+      (6): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+    (3): Sequential(
+      (0): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+      (6): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+  )
+  (pool): AdaptiveAvgPool2d(output_size=1)
+  (classifier): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Dropout(p=0.4, inplace=False)
+    (2): Linear(in_features=256, out_features=128, bias=True)
+    (3): ReLU(inplace=True)
+    (4): Dropout(p=0.4, inplace=False)
+    (5): Linear(in_features=128, out_features=38, bias=True)
+  )
+)
+Parámetros: {'total': 1211014, 'entrenables': 1211014}
+Lotes train: 594 | val: 64 | dispositivo: cuda
+[desde cero] época  1 | lr 1.0e-03 | train loss 1.9314 acc 0.4729 | val loss 1.0067 acc 0.7021 f1 0.5499 | 111.0s *
+[desde cero] época  2 | lr 1.0e-03 | train loss 1.0415 acc 0.6837 | val loss 0.6103 acc 0.8121 f1 0.7540 | 37.8s *
+[desde cero] época  3 | lr 1.0e-03 | train loss 0.7174 acc 0.7783 | val loss 0.5204 acc 0.8349 f1 0.7539 | 43.7s 
+[desde cero] época  4 | lr 1.0e-03 | train loss 0.5378 acc 0.8289 | val loss 0.6224 acc 0.7942 f1 0.7595 | 39.0s *
+[desde cero] época  5 | lr 1.0e-03 | train loss 0.4400 acc 0.8615 | val loss 0.3154 acc 0.8920 f1 0.8488 | 35.9s *
+[desde cero] época  6 | lr 1.0e-03 | train loss 0.3717 acc 0.8819 | val loss 0.2690 acc 0.9144 f1 0.8702 | 39.4s *
+[desde cero] época  7 | lr 1.0e-03 | train loss 0.3306 acc 0.8955 | val loss 0.2026 acc 0.9301 f1 0.9076 | 40.6s *
+[desde cero] época  8 | lr 1.0e-03 | train loss 0.2884 acc 0.9077 | val loss 0.1816 acc 0.9366 f1 0.9186 | 37.0s *
+[desde cero] época  9 | lr 1.0e-03 | train loss 0.2682 acc 0.9138 | val loss 0.1598 acc 0.9476 f1 0.9308 | 35.9s *
+[desde cero] época 10 | lr 1.0e-03 | train loss 0.2407 acc 0.9248 | val loss 0.1314 acc 0.9541 f1 0.9367 | 38.8s *
+[desde cero] época 11 | lr 1.0e-03 | train loss 0.2294 acc 0.9270 | val loss 0.1599 acc 0.9463 f1 0.9298 | 32.6s 
+[desde cero] época 12 | lr 1.0e-03 | train loss 0.2105 acc 0.9332 | val loss 0.2450 acc 0.9219 f1 0.8871 | 36.9s 
+[desde cero] época 13 | lr 1.0e-03 | train loss 0.1896 acc 0.9403 | val loss 0.1495 acc 0.9529 f1 0.9378 | 40.7s *
+[desde cero] época 14 | lr 1.0e-03 | train loss 0.1770 acc 0.9438 | val loss 0.0893 acc 0.9681 f1 0.9499 | 34.4s *
+[desde cero] época 15 | lr 1.0e-03 | train loss 0.1664 acc 0.9466 | val loss 0.0967 acc 0.9674 f1 0.9558 | 40.7s *
+[desde cero] época 16 | lr 1.0e-03 | train loss 0.1613 acc 0.9488 | val loss 0.1029 acc 0.9652 f1 0.9471 | 84.3s 
+[desde cero] época 17 | lr 1.0e-03 | train loss 0.1540 acc 0.9495 | val loss 0.0943 acc 0.9675 f1 0.9550 | 67.2s 
+[desde cero] época 18 | lr 1.0e-03 | train loss 0.1369 acc 0.9565 | val loss 0.0689 acc 0.9773 f1 0.9674 | 30.4s *
+[desde cero] época 19 | lr 1.0e-03 | train loss 0.1378 acc 0.9566 | val loss 0.1196 acc 0.9616 f1 0.9490 | 30.4s 
+[desde cero] época 20 | lr 1.0e-03 | train loss 0.1303 acc 0.9581 | val loss 0.0782 acc 0.9736 f1 0.9672 | 37.5s 
+[desde cero] época 21 | lr 1.0e-03 | train loss 0.1260 acc 0.9603 | val loss 0.0631 acc 0.9804 f1 0.9740 | 101.1s *
+[desde cero] época 22 | lr 1.0e-03 | train loss 0.1197 acc 0.9618 | val loss 0.0935 acc 0.9680 f1 0.9588 | 120.4s 
+[desde cero] época 23 | lr 1.0e-03 | train loss 0.1177 acc 0.9633 | val loss 0.0396 acc 0.9875 f1 0.9834 | 128.8s *
+[desde cero] época 24 | lr 1.0e-03 | train loss 0.1064 acc 0.9662 | val loss 0.1250 acc 0.9592 f1 0.9454 | 136.9s 
+[desde cero] época 25 | lr 1.0e-03 | train loss 0.1097 acc 0.9655 | val loss 0.0628 acc 0.9782 f1 0.9708 | 144.9s 
+[desde cero] época 26 | lr 1.0e-03 | train loss 0.1034 acc 0.9669 | val loss 0.0419 acc 0.9872 f1 0.9855 | 123.7s *
+[desde cero] época 27 | lr 1.0e-03 | train loss 0.0958 acc 0.9691 | val loss 0.1298 acc 0.9633 f1 0.9489 | 135.7s 
+[desde cero] época 28 | lr 1.0e-03 | train loss 0.0947 acc 0.9686 | val loss 0.0636 acc 0.9812 f1 0.9755 | 77.3s 
+[desde cero] época 29 | lr 1.0e-03 | train loss 0.0912 acc 0.9714 | val loss 0.0370 acc 0.9891 f1 0.9870 | 106.6s *
+[desde cero] época 30 | lr 1.0e-03 | train loss 0.0895 acc 0.9722 | val loss 0.0362 acc 0.9881 f1 0.9857 | 111.3s 
+Tiempo total de entrenamiento: 34.7 min
+Mejor época: 29 | val acc 0.9891 | val F1 macro 0.9870
+  figura -> outputs\figures\05_curvas_cnn_propia.png

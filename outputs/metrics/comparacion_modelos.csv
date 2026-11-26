@@ -1,0 +1,3 @@
+modelo,resolucion,parametros,tamano_mb,epoca_seleccionada,val_f1_macro,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,test_f1_weighted,recall_minimo_clase,clase_recall_minimo,errores,sana_vs_enferma_recall,sana_vs_enferma_precision,gpu_img_por_s,cpu_ms_por_img
+CNN propia (desde cero),128x128,1211014,4.9,29,0.987,0.985,0.9809,0.9783,0.9793,0.985,0.88,Tomato___Early_blight,122,0.999,0.9993,1377,8.73
+MobileNetV2 + fine-tuning,224x224,2272550,9.3,17,0.9943,0.9957,0.9933,0.9927,0.993,0.9957,0.9221,Corn___Cercospora_leaf_spot Gray_leaf_spot,35,0.9988,1.0,258,15.0
