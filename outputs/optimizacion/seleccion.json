@@ -1,0 +1,68 @@
+{
+  "elegido": "onnx_int8_estatica",
+  "regla": "calidad, latencia y memoria, la de menor latencia p95; si dos están a menos de 5 %,\ngana la de menor tamaño.",
+  "requisitos": {
+    "formatos_entrada": [
+      "JPEG",
+      "PNG"
+    ],
+    "tamano_max_mb": 5,
+    "lado_min_px": 32,
+    "lado_max_px": 6000,
+    "latencia_p95_modelo_ms": 50,
+    "latencia_api_ms": 300,
+    "f1_macro_min": 0.98,
+    "perdida_f1_max": 0.005,
+    "recall_sana_enferma_min": 0.95,
+    "recall_min_clase": 0.8,
+    "ram_max_mb": 1024,
+    "umbral_revision_humana": 0.9
+  },
+  "verificacion": {
+    "pytorch_fp32": {
+      "F1 macro >= 0.98": true,
+      "caída de F1 <= 0.005": true,
+      "recall sana/enferma >= 0.95": true,
+      "recall mínimo por clase >= 0.8": true,
+      "latencia p95 <= 50 ms": true,
+      "RAM pico <= 1024 MB": true
+    },
+    "onnx_fp32": {
+      "F1 macro >= 0.98": true,
+      "caída de F1 <= 0.005": true,
+      "recall sana/enferma >= 0.95": true,
+      "recall mínimo por clase >= 0.8": true,
+      "latencia p95 <= 50 ms": true,
+      "RAM pico <= 1024 MB": true
+    },
+    "onnx_int8_dinamica": {
+      "F1 macro >= 0.98": false,
+      "caída de F1 <= 0.005": false,
+      "recall sana/enferma >= 0.95": true,
+      "recall mínimo por clase >= 0.8": false,
+      "latencia p95 <= 50 ms": false,
+      "RAM pico <= 1024 MB": true
+    },
+    "onnx_int8_estatica": {
+      "F1 macro >= 0.98": true,
+      "caída de F1 <= 0.005": true,
+      "recall sana/enferma >= 0.95": true,
+      "recall mínimo por clase >= 0.8": true,
+      "latencia p95 <= 50 ms": true,
+      "RAM pico <= 1024 MB": true
+    },
+    "onnx_poda50_ft": {
+      "F1 macro >= 0.98": true,
+      "caída de F1 <= 0.005": true,
+      "recall sana/enferma >= 0.95": true,
+      "recall mínimo por clase >= 0.8": true,
+      "latencia p95 <= 50 ms": true,
+      "RAM pico <= 1024 MB": true
+    }
+  },
+  "preprocesamiento_servicio": {
+    "media_ms": 1.11,
+    "p95_ms": 1.39,
+    "imagenes": 300
+  }
+}

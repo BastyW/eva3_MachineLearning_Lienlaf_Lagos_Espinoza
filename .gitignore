@@ -1,12 +1,23 @@
-# Dataset descargado (1,8 GB): se obtiene con 01_descargar_datos.py
+# Dataset descargado (1,8 GB) y caché de imágenes: se obtienen con 01_descargar_datos.py
 data/
 
-# Entorno virtual: se recrea con requirements.txt (README, sección 2)
+# Entorno virtual: se recrea con requirements*.txt (README, sección 2)
 .venv/
 
-# Archivos generados por Python
+# Archivos generados por Python y pytest
 __pycache__/
 *.pyc
+.pytest_cache/
+reporte-pruebas.xml
+
+# Configuración local y secretos del servicio (ver .env.example)
+.env
+
+# Registro de eventos del servicio (se genera al ejecutarlo)
+logs/
+
+# Temporales de la optimización
+outputs/optimizacion/_*
 
 # Entregables locales que no van al repositorio
 *.zip

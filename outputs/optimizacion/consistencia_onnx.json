@@ -1,0 +1,64 @@
+{
+  "imagenes": 8151,
+  "preprocesamiento_diferencia_max": 0.0,
+  "logits_diferencia_max": 0.0001277923583984375,
+  "logits_diferencia_media": 8.367006557818968e-06,
+  "probabilidad_diferencia_max": 7.331371307373047e-06,
+  "clase_predicha_coincide_pct": 100.0,
+  "imagenes_con_prediccion_distinta": 0,
+  "metricas_pytorch_fp32": {
+    "accuracy": 0.9956,
+    "f1_macro": 0.9927,
+    "recall_min_clase": 0.9221,
+    "clase_recall_min": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+    "recall_sana_enferma": 0.9988,
+    "errores": 36
+  },
+  "metricas_onnx_fp32": {
+    "accuracy": 0.9956,
+    "f1_macro": 0.9927,
+    "recall_min_clase": 0.9221,
+    "clase_recall_min": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+    "recall_sana_enferma": 0.9988,
+    "errores": 36
+  },
+  "io": {
+    "entrada": {
+      "nombre": "imagen",
+      "forma": [
+        "lote",
+        3,
+        224,
+        224
+      ],
+      "tipo": "float32"
+    },
+    "salida": {
+      "nombre": "logits",
+      "forma": [
+        "lote",
+        38
+      ],
+      "tipo": "float32 (logits)"
+    }
+  },
+  "versiones": {
+    "torch": "2.11.0+cu128",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "opset": 17
+  },
+  "entorno": {
+    "fecha": "2026-12-06T19:23:59",
+    "python": "3.13.1",
+    "plataforma": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "cuda_disponible": true,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "cuda": "12.8",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  }
+}

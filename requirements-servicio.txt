@@ -1,0 +1,8 @@
+# Servicio de inferencia (Evaluación 4): no requiere PyTorch ni GPU.
+onnxruntime==1.32.0
+numpy==2.5.4
+pillow==13.0.0
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn==0.55.0
+python-multipart==0.0.34

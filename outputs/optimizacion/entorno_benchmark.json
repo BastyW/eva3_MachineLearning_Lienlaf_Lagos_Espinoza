@@ -1,0 +1,29 @@
+{
+  "entorno": {
+    "fecha": "2026-12-06T19:47:19",
+    "python": "3.13.1",
+    "plataforma": "Windows-11-10.0.26200-SP0",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "cuda_disponible": true,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "cuda": "12.8",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "cpu_nucleos_fisicos": 6,
+  "cpu_nucleos_logicos": 12,
+  "ram_total_gb": 31.1,
+  "procesador": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "onnxruntime": "1.32.0",
+  "condiciones": {
+    "hilos_cpu": 4,
+    "calentamiento": 20,
+    "repeticiones": 300,
+    "lote_calidad": 64
+  },
+  "rondas": 3,
+  "imagenes_latencia": "300 imágenes reales del conjunto de prueba (permutación fija, semilla 42)",
+  "imagenes_calidad": 8151
+}

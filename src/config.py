@@ -84,3 +84,54 @@ SUCCESS_CRITERIA = {
 }
 
 NUM_WORKERS = 8
+
+# ==========================================================================
+# Evaluación 4 · Puesta en producción
+# ==========================================================================
+OPT_DIR = OUT_DIR / "optimizacion"               # variantes ONNX y métricas comparativas
+SERVICE_OUT_DIR = OUT_DIR / "servicio"            # pruebas del servicio desplegado
+CACHE_DIR = DATA_DIR / "cache"                    # imágenes de prueba ya redimensionadas (no se versiona)
+MODEL_REGISTRY = ROOT / "modelos"                 # artefactos de producción versionados
+EXAMPLES_DIR = ROOT / "ejemplos"                  # imágenes para pruebas automáticas y demostración
+for _d in (OPT_DIR, SERVICE_OUT_DIR, CACHE_DIR, MODEL_REGISTRY, EXAMPLES_DIR):
+    _d.mkdir(parents=True, exist_ok=True)
+
+# Modelo elegido en la Evaluación 3 (mejor F1 macro y menos falsas alarmas; ver informe Eva 3, sección 7.1)
+PROD_SOURCE_CKPT = MODELS_DIR / "mobilenetv2_ft_best.pt"
+
+# Requisitos de inferencia (Etapa A), fijados ANTES de optimizar.
+PROD_REQ = {
+    "formatos_entrada": ["JPEG", "PNG"],
+    "tamano_max_mb": 5,
+    "lado_min_px": 32,
+    "lado_max_px": 6000,
+    "latencia_p95_modelo_ms": 50,      # inferencia del modelo, CPU, lote 1
+    "latencia_api_ms": 300,            # solicitud completa al servicio (subida + validación + inferencia)
+    "f1_macro_min": 0.98,              # calidad mínima aceptable en el conjunto de prueba
+    "perdida_f1_max": 0.005,           # caída máxima de F1 macro frente al modelo original
+    "recall_sana_enferma_min": 0.95,   # criterio de negocio de la Evaluación 3
+    "recall_min_clase": 0.80,
+    "ram_max_mb": 1024,                # memoria del proceso de inferencia
+    "umbral_revision_humana": 0.90,    # bajo esta confianza la API sugiere revisión humana
+}
+
+# Condiciones de medición comparables para todas las variantes.
+BENCH_CFG = {
+    "hilos_cpu": 4,          # intra-op threads en PyTorch y ONNX Runtime
+    "calentamiento": 20,     # inferencias descartadas antes de medir
+    "repeticiones": 300,     # inferencias medidas (lote 1), sobre imágenes reales de prueba
+    "lote_calidad": 64,      # lote para calcular accuracy/F1 en todo el conjunto de prueba
+}
+
+# Optimización (Etapa B): todo se ajusta con entrenamiento/validación, nunca con prueba.
+OPT_CFG = {
+    "opset": 17,
+    "calibracion_imagenes": 512,       # imágenes de ENTRENAMIENTO para calibrar la cuantización estática
+    "seleccion_val_imagenes": 2000,    # imágenes de VALIDACIÓN para elegir el método de calibración
+    "poda_barrido": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+    "poda_final": 0.5,                 # proporción de pesos en cero de la variante podada
+    "poda_ft_epocas": 2,
+    "poda_ft_lr": 5e-5,
+}
+
+PROD_VERSION = "1.0.0"

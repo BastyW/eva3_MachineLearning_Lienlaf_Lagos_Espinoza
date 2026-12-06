@@ -1,0 +1,110 @@
+{
+  "fp32_val_f1_macro": 0.995,
+  "int8_dinamica": {
+    "estado": "ok",
+    "val_f1_macro": 0.9361,
+    "val_accuracy": 0.9495
+  },
+  "int8_estatica": {
+    "estado": "ok",
+    "formato": "QDQ",
+    "por_canal": true,
+    "activaciones": "QUInt8",
+    "pesos": "QInt8",
+    "calibracion_imagenes_entrenamiento": 512,
+    "calibracion_candidatos_val": {
+      "MinMax": {
+        "val_f1_macro": 0.9924,
+        "val_accuracy": 0.9945
+      },
+      "Percentile": {
+        "val_f1_macro": 0.9937,
+        "val_accuracy": 0.9955
+      }
+    },
+    "calibracion_elegida": "Percentile"
+  },
+  "poda": {
+    "metodo": "global L1 no estructurada sobre Conv2d y Linear",
+    "proporcion": 0.5,
+    "dispersion_real": 0.5,
+    "ajuste_fino_epocas": 2,
+    "ajuste_fino_lr": 5e-05,
+    "barrido_val": [
+      {
+        "poda": 0.0,
+        "loss": 0.0138,
+        "acc": 0.9956,
+        "f1_macro": 0.9943,
+        "ajuste_fino": false
+      },
+      {
+        "poda": 0.2,
+        "loss": 0.0295,
+        "acc": 0.9917,
+        "f1_macro": 0.989,
+        "ajuste_fino": false
+      },
+      {
+        "poda": 0.3,
+        "loss": 0.1181,
+        "acc": 0.9621,
+        "f1_macro": 0.9555,
+        "ajuste_fino": false
+      },
+      {
+        "poda": 0.4,
+        "loss": 0.89,
+        "acc": 0.7571,
+        "f1_macro": 0.7377,
+        "ajuste_fino": false
+      },
+      {
+        "poda": 0.5,
+        "loss": 3.5229,
+        "acc": 0.3019,
+        "f1_macro": 0.2704,
+        "ajuste_fino": false
+      },
+      {
+        "poda": 0.6,
+        "loss": 5.8062,
+        "acc": 0.0724,
+        "f1_macro": 0.023,
+        "ajuste_fino": false
+      },
+      {
+        "poda": 0.7,
+        "loss": 5.1931,
+        "acc": 0.0451,
+        "f1_macro": 0.0223,
+        "ajuste_fino": false
+      },
+      {
+        "poda": 0.5,
+        "loss": 0.0242,
+        "acc": 0.9918,
+        "f1_macro": 0.9887,
+        "ajuste_fino": true
+      }
+    ]
+  },
+  "tamanos_mb": {
+    "mobilenetv2_fp32.onnx": {
+      "archivo": 9.06,
+      "gzip": 8.4
+    },
+    "mobilenetv2_int8_dinamica.onnx": {
+      "archivo": 2.46,
+      "gzip": 1.74
+    },
+    "mobilenetv2_int8_estatica.onnx": {
+      "archivo": 2.65,
+      "gzip": 2.25
+    },
+    "mobilenetv2_poda50_ft.onnx": {
+      "archivo": 9.06,
+      "gzip": 5.06
+    }
+  }
+}
