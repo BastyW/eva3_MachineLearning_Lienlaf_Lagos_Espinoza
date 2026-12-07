@@ -1,0 +1,70 @@
+# Integración continua del servicio de inferencia (Evaluación 4 · Etapa D)
+#
+# Se ejecuta en cada push y pull request (y a mano desde la pestaña Actions).
+# 1. Instala las dependencias versionadas del servicio (sin PyTorch).
+# 2. Ejecuta las pruebas automáticas: carga e integridad del modelo, inferencia
+#    (regresión contra ejemplos/esperado.json) y validación de entradas inválidas.
+# 3. Levanta el servicio real con uvicorn y hace una prueba de humo HTTP:
+#    disponibilidad, una inferencia válida y una entrada inválida.
+# 4. Guarda como artefactos el reporte JUnit, las respuestas y el registro del servicio.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas del modelo y la API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements-servicio.txt
+            requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-servicio.txt -r requirements-dev.txt
+          pip freeze > entorno-ci.txt
+
+      - name: Pruebas automáticas (carga, inferencia y entradas inválidas)
+        run: pytest -v --junitxml=reporte-pruebas.xml
+
+      - name: Prueba de humo del servicio (uvicorn + HTTP)
+        run: |
+          mkdir -p evidencia
+          uvicorn app.main:app --host 127.0.0.1 --port 8000 > evidencia/uvicorn.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health > evidencia/health.json && break; sleep 1; done
+          cat evidencia/health.json
+          valida=$(ls ejemplos/validas/*.jpg | head -n 1)
+          curl -sf -F "imagen=@${valida};type=image/jpeg" http://127.0.0.1:8000/predict | tee evidencia/prediccion_valida.json
+          python -c "import json; d = json.load(open('evidencia/prediccion_valida.json')); assert d['clase'] and 0 <= d['confianza'] <= 1; print('\nOK:', d['clase_legible'], d['confianza'])"
+          codigo=$(curl -s -o evidencia/prediccion_invalida.json -w '%{http_code}' \
+            -F "imagen=@ejemplos/invalidas/documento_no_imagen.jpg;type=image/jpeg" http://127.0.0.1:8000/predict)
+          cat evidencia/prediccion_invalida.json
+          test "$codigo" = "422" && echo "OK: entrada inválida rechazada con HTTP $codigo"
+          cp logs/servicio.log evidencia/ || true
+
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-ci
+          path: |
+            reporte-pruebas.xml
+            entorno-ci.txt
+            evidencia/

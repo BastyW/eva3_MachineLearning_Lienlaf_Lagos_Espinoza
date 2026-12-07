@@ -1,0 +1,33 @@
+{
+  "fecha": "2026-12-06T19:50:12",
+  "url": "http://127.0.0.1:8000",
+  "health": {
+    "status": 200,
+    "ms": 4.2,
+    "estado": "ok",
+    "api_version": "1.0.0",
+    "modelo_version": "1.0.0",
+    "variante": "ONNX INT8 estática",
+    "autenticacion": false
+  },
+  "modelo": {
+    "version": "1.0.0",
+    "variante": "ONNX INT8 estática",
+    "sha256": "03ac975315f45672e02a45df768a6772cb3e8213dfacf68c355e89276523a622",
+    "archivo": "plantvillage_mobilenetv2_int8_estatica_v1.0.0.onnx"
+  },
+  "validas": 9,
+  "validas_http_200": 9,
+  "validas_correctas": 8,
+  "clases_distintas": 9,
+  "invalidas": 4,
+  "invalidas_rechazadas": 4,
+  "latencia_api": {
+    "solicitudes": 50,
+    "calentamiento": 5,
+    "media_ms": 3.9,
+    "p50_ms": 3.9,
+    "p95_ms": 4.4,
+    "max_ms": 4.6
+  }
+}
