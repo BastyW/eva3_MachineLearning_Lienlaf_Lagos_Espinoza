@@ -1,0 +1,115 @@
+{
+  "nombre": "Clasificador de enfermedades en hojas (PlantVillage, 38 clases)",
+  "version": "1.0.0",
+  "fecha_publicacion": "2026-12-06",
+  "archivo": "plantvillage_mobilenetv2_int8_estatica_v1.0.0.onnx",
+  "sha256": "03ac975315f45672e02a45df768a6772cb3e8213dfacf68c355e89276523a622",
+  "tamano_mb": 2.65,
+  "variante": "ONNX INT8 estática",
+  "formato": "ONNX",
+  "opset": 17,
+  "runtime_probado": "onnxruntime 1.32.0 (CPUExecutionProvider)",
+  "origen": {
+    "evaluacion": "Evaluación 3 · MobileNetV2 + fine-tuning",
+    "checkpoint": "outputs/models/mobilenetv2_ft_best.pt",
+    "epoca": 17,
+    "val_f1_macro": 0.9943,
+    "arquitectura": "MobileNetV2 (Sandler et al., 2018), pesos ImageNet IMAGENET1K_V2, cabeza Dropout 0,3 + Linear 1280->38"
+  },
+  "preprocesamiento": {
+    "tamano": 224,
+    "interpolacion": "bilineal (PIL)",
+    "color": "RGB",
+    "escala": "x / 255",
+    "media": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "desviacion": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "disposicion": "NCHW float32"
+  },
+  "entrada": {
+    "nombre": "imagen",
+    "forma": [
+      "lote",
+      3,
+      224,
+      224
+    ],
+    "tipo": "float32"
+  },
+  "salida": {
+    "nombre": "logits",
+    "forma": [
+      "lote",
+      38
+    ],
+    "tipo": "float32 (logits)",
+    "postproceso": "softmax -> clase de mayor probabilidad"
+  },
+  "clases": [
+    "Apple___Apple_scab",
+    "Apple___Black_rot",
+    "Apple___Cedar_apple_rust",
+    "Apple___healthy",
+    "Blueberry___healthy",
+    "Cherry___Powdery_mildew",
+    "Cherry___healthy",
+    "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn___Common_rust",
+    "Corn___Northern_Leaf_Blight",
+    "Corn___healthy",
+    "Grape___Black_rot",
+    "Grape___Esca_(Black_Measles)",
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "Grape___healthy",
+    "Orange___Haunglongbing_(Citrus_greening)",
+    "Peach___Bacterial_spot",
+    "Peach___healthy",
+    "Pepper,_bell___Bacterial_spot",
+    "Pepper,_bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Raspberry___healthy",
+    "Soybean___healthy",
+    "Squash___Powdery_mildew",
+    "Strawberry___Leaf_scorch",
+    "Strawberry___healthy",
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "metricas_prueba": {
+    "accuracy": 0.9952,
+    "f1_macro": 0.9928,
+    "recall_min_clase": 0.9091,
+    "clase_recall_min": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+    "recall_sana_enferma": 0.9992,
+    "errores": 39.0,
+    "coincide_con_original_pct": 99.79
+  },
+  "latencia_cpu_lote1_ms": {
+    "media": 0.89,
+    "p95": 1.17
+  },
+  "ram_pico_mb": 118.0,
+  "umbral_revision_humana": 0.9,
+  "limitaciones": [
+    "Entrenado con fotos de laboratorio (una hoja sobre fondo uniforme); en fotos de campo la precisión puede caer.",
+    "Solo reconoce las 38 clases de PlantVillage: una hoja de otro cultivo recibirá igualmente una de esas clases.",
+    "Con confianza menor al umbral se recomienda revisión humana."
+  ]
+}

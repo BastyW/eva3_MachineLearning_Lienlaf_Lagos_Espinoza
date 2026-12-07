@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de hojas · PlantVillage</title>
+<style>
+  :root {
+    --bg: #f6f6f3; --card: #ffffff; --ink: #1b1b19; --ink2: #55544f; --muted: #8a8983;
+    --line: #e2e1da; --accent: #2f7d4f; --accent-soft: #e6f2ea; --warn: #9a6200; --warn-soft: #fdf3df;
+    --err: #b3261e; --err-soft: #fbe9e7; --bar: #2f7d4f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 48px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--ink2); margin: 4px 0 0; }
+  .estado { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .estado b { color: var(--ink2); font-weight: 600; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 6px; vertical-align: 1px; }
+  .dot.ok { background: var(--accent); } .dot.bad { background: var(--err); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .drop { border: 1.5px dashed #c9c8bf; border-radius: 10px; min-height: 260px; display: grid; place-items: center;
+          text-align: center; color: var(--ink2); cursor: pointer; overflow: hidden; position: relative; background: #fbfbf9; }
+  .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop img { width: 100%; height: 260px; object-fit: contain; display: block; }
+  .drop small { display: block; color: var(--muted); margin-top: 4px; }
+  input[type=file] { display: none; }
+  .row { display: flex; gap: 10px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 9px 16px; background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.sec { background: transparent; color: var(--ink2); border: 1px solid var(--line); font-weight: 500; }
+  .key { flex: 1; min-width: 160px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .hidden { display: none !important; }
+  .vacio { color: var(--muted); height: 100%; min-height: 260px; display: grid; place-items: center; text-align: center; }
+  .clase { font-size: 20px; font-weight: 650; margin: 2px 0 6px; letter-spacing: -0.01em; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip { font-size: 13px; padding: 3px 10px; border-radius: 99px; background: #f0efea; color: var(--ink2); }
+  .chip.sana { background: var(--accent-soft); color: var(--accent); }
+  .chip.enferma { background: var(--err-soft); color: var(--err); }
+  .conf { font-variant-numeric: tabular-nums; }
+  .aviso { border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 0 0 14px; }
+  .aviso.warn { background: var(--warn-soft); color: var(--warn); }
+  .aviso.err { background: var(--err-soft); color: var(--err); }
+  .top { list-style: none; padding: 0; margin: 0; }
+  .top li { margin: 0 0 10px; font-size: 14px; }
+  .top .lbl { display: flex; justify-content: space-between; gap: 10px; color: var(--ink2); }
+  .top .lbl span:last-child { font-variant-numeric: tabular-nums; color: var(--ink); }
+  .track { height: 6px; background: #efeee8; border-radius: 99px; margin-top: 4px; overflow: hidden; }
+  .fill { height: 100%; background: var(--bar); border-radius: 99px; }
+  .meta { color: var(--muted); font-size: 12.5px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 22px; line-height: 1.6; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Diagnóstico de hojas</h1>
+      <p class="sub">Suba la foto de una hoja y el modelo indicará el cultivo, si está sana y qué enfermedad presenta.</p>
+    </div>
+    <div class="estado" id="estado"><span class="dot"></span>Conectando…</div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Imagen</h2>
+      <label class="drop" id="drop" for="file">
+        <div id="placeholder">Arrastre una imagen aquí o haga clic para elegirla<small>JPEG o PNG · máximo <span id="maxmb">5</span> MB</small></div>
+        <img id="preview" class="hidden" alt="Vista previa de la hoja">
+      </label>
+      <input type="file" id="file" accept="image/jpeg,image/png">
+      <div class="row">
+        <button id="enviar" disabled>Analizar</button>
+        <button class="sec" id="limpiar" type="button">Limpiar</button>
+        <input class="key hidden" id="key" type="password" placeholder="Clave API" autocomplete="off">
+      </div>
+    </section>
+
+    <section class="card" id="resultado">
+      <h2>Resultado</h2>
+      <div class="vacio" id="vacio">El resultado aparecerá aquí.</div>
+      <div id="contenido" class="hidden"></div>
+    </section>
+  </div>
+
+  <footer>
+    Prototipo académico (INACAP · Machine Learning, Evaluación 4). Entrenado con fotos de laboratorio de PlantVillage
+    (38 clases, 14 cultivos): en fotos de campo puede equivocarse. Con confianza baja se recomienda revisión humana.
+    Las imágenes no se guardan en el servidor. <a href="/docs">Documentación de la API</a>.
+  </footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let archivo = null;
+
+async function cargarEstado() {
+  try {
+    const [h, v] = await Promise.all([fetch("/health").then(r => r.json()), fetch("/version").then(r => r.json())]);
+    $("estado").innerHTML = `<span class="dot ok"></span>Servicio activo · modelo <b>v${h.modelo_version}</b> (${h.variante})`;
+    $("maxmb").textContent = v.limites_entrada.max_mb;
+    if (h.autenticacion) $("key").classList.remove("hidden");
+  } catch {
+    $("estado").innerHTML = `<span class="dot bad"></span>Servicio no disponible`;
+  }
+}
+
+function elegir(f) {
+  archivo = f || null;
+  $("enviar").disabled = !archivo;
+  if (!archivo) { $("preview").classList.add("hidden"); $("placeholder").classList.remove("hidden"); return; }
+  $("preview").src = URL.createObjectURL(archivo);
+  $("preview").classList.remove("hidden");
+  $("placeholder").classList.add("hidden");
+}
+
+function pct(x) { return (100 * x).toLocaleString("es-CL", { maximumFractionDigits: 1 }) + " %"; }
+function num(x) { return Number(x).toLocaleString("es-CL", { maximumFractionDigits: 1 }); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+function mostrar(html) {
+  $("vacio").classList.add("hidden");
+  $("contenido").classList.remove("hidden");
+  $("contenido").innerHTML = html;
+}
+
+async function enviar() {
+  if (!archivo) return;
+  $("enviar").disabled = true;
+  $("enviar").textContent = "Analizando…";
+  const fd = new FormData();
+  fd.append("imagen", archivo);
+  const headers = {};
+  if ($("key").value) headers["X-API-Key"] = $("key").value;
+  const t0 = performance.now();
+  try {
+    const r = await fetch("/predict", { method: "POST", body: fd, headers });
+    const d = await r.json();
+    const ms = Math.round(performance.now() - t0);
+    if (!r.ok) {
+      mostrar(`<p class="aviso err"><b>No se pudo analizar la imagen.</b><br>${esc(d.detalle || d.error)}</p>
+               <p class="meta">HTTP ${r.status} · código ${esc(d.error)} · solicitud ${esc(d.request_id || "")}</p>`);
+      return;
+    }
+    const top = d.top.map(t => `<li><div class="lbl"><span>${esc(t.clase_legible)}</span><span>${pct(t.probabilidad)}</span></div>
+                 <div class="track"><div class="fill" style="width:${(100 * t.probabilidad).toFixed(1)}%"></div></div></li>`).join("");
+    mostrar(`<div class="clase">${esc(d.clase_legible)}</div>
+      <div class="chips"><span class="chip">${esc(d.cultivo)}</span>
+        <span class="chip ${d.estado}">${d.estado === "sana" ? "Hoja sana" : "Hoja enferma"}</span>
+        <span class="chip conf">confianza ${pct(d.confianza)}</span></div>
+      ${d.revision_humana ? `<p class="aviso warn">${esc(d.mensaje)}</p>` : ""}
+      <h2>Tres clases más probables</h2><ul class="top">${top}</ul>
+      <p class="meta">Modelo v${esc(d.modelo.version)} · inferencia ${num(d.tiempos_ms.modelo)} ms · servidor ${num(d.tiempos_ms.total_servidor)} ms · total ${ms} ms · solicitud ${esc(d.request_id)}</p>`);
+  } catch (e) {
+    mostrar(`<p class="aviso err">No se pudo conectar con el servicio.</p>`);
+  } finally {
+    $("enviar").disabled = !archivo;
+    $("enviar").textContent = "Analizar";
+  }
+}
+
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => elegir(e.dataTransfer.files[0]));
+$("file").addEventListener("change", e => elegir(e.target.files[0]));
+$("enviar").addEventListener("click", enviar);
+$("limpiar").addEventListener("click", () => { $("file").value = ""; elegir(null);
+  $("contenido").classList.add("hidden"); $("vacio").classList.remove("hidden"); });
+cargarEstado();
+</script>
+</body>
+</html>

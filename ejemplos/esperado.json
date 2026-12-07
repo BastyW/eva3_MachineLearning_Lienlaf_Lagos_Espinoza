@@ -1,0 +1,77 @@
+{
+  "modelo_version": "1.0.0",
+  "imagenes": [
+    {
+      "archivo": "01_Apple___healthy.jpg",
+      "clase_real": "Apple___healthy",
+      "origen": "Apple___healthy/image (487).JPG",
+      "clase_predicha": "Apple___healthy",
+      "confianza": 1.0,
+      "correcta": true
+    },
+    {
+      "archivo": "02_Blueberry___healthy.jpg",
+      "clase_real": "Blueberry___healthy",
+      "origen": "Blueberry___healthy/image (1071).JPG",
+      "clase_predicha": "Blueberry___healthy",
+      "confianza": 1.0,
+      "correcta": true
+    },
+    {
+      "archivo": "03_Cherry___Powdery_mildew.jpg",
+      "clase_real": "Cherry___Powdery_mildew",
+      "origen": "Cherry___Powdery_mildew/image (139).JPG",
+      "clase_predicha": "Cherry___Powdery_mildew",
+      "confianza": 1.0,
+      "correcta": true
+    },
+    {
+      "archivo": "04_Orange___Haunglongbing_(Citrus_greening).jpg",
+      "clase_real": "Orange___Haunglongbing_(Citrus_greening)",
+      "origen": "Orange___Haunglongbing_(Citrus_greening)/image (49).JPG",
+      "clase_predicha": "Orange___Haunglongbing_(Citrus_greening)",
+      "confianza": 1.0,
+      "correcta": true
+    },
+    {
+      "archivo": "05_Potato___Late_blight.jpg",
+      "clase_real": "Potato___Late_blight",
+      "origen": "Potato___Late_blight/image (202).JPG",
+      "clase_predicha": "Potato___Late_blight",
+      "confianza": 0.9871,
+      "correcta": true
+    },
+    {
+      "archivo": "06_Raspberry___healthy.jpg",
+      "clase_real": "Raspberry___healthy",
+      "origen": "Raspberry___healthy/image (107).JPG",
+      "clase_predicha": "Raspberry___healthy",
+      "confianza": 1.0,
+      "correcta": true
+    },
+    {
+      "archivo": "07_Squash___Powdery_mildew.jpg",
+      "clase_real": "Squash___Powdery_mildew",
+      "origen": "Squash___Powdery_mildew/image (1180).JPG",
+      "clase_predicha": "Squash___Powdery_mildew",
+      "confianza": 1.0,
+      "correcta": true
+    },
+    {
+      "archivo": "08_Strawberry___Leaf_scorch.jpg",
+      "clase_real": "Strawberry___Leaf_scorch",
+      "origen": "Strawberry___Leaf_scorch/image (421).JPG",
+      "clase_predicha": "Strawberry___Leaf_scorch",
+      "confianza": 1.0,
+      "correcta": true
+    },
+    {
+      "archivo": "09_Tomato___Late_blight_caso_dificil.jpg",
+      "clase_real": "Tomato___Late_blight",
+      "origen": "Tomato___Late_blight/image (1625).JPG",
+      "clase_predicha": "Tomato___healthy",
+      "confianza": 0.8492,
+      "correcta": false
+    }
+  ]
+}
