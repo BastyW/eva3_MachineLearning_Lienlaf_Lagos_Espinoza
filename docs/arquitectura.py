@@ -36,7 +36,7 @@ def arrow(ax, p, q, text=None, dy=0.012, color=INK2, style="-|>", ls="-", rad=0.
 
 def main():
     fig, ax = plt.subplots(figsize=(13, 7.4))
-    ax.set_xlim(0, 1.3)
+    ax.set_xlim(-0.02, 1.32)
     ax.set_ylim(0, 0.76)
     ax.axis("off")
 
@@ -64,32 +64,32 @@ def main():
 
     # Respuesta
     arrow(ax, (xs[4] + w / 2, y), (0.16, 0.29), rad=-0.12, color=EDGE["svc"])
-    ax.text(0.58, 0.215, "Respuesta JSON: clase, cultivo, estado (sana/enferma), confianza, top-3, versión del modelo, tiempos, request_id",
-            ha="center", fontsize=7.8, color=EDGE["svc"])
-    ax.text(0.58, 0.188, "Errores: JSON con código (400 · 401 · 413 · 415 · 422 · 500) y detalle legible",
+    ax.text(0.62, 0.215, "Respuesta JSON: clase, cultivo, estado (sana/enferma), confianza, top-3, versión del modelo, tiempos, request_id",
+            ha="center", fontsize=7.4, color=EDGE["svc"])
+    ax.text(0.62, 0.188, "Errores: JSON con código (400 · 401 · 413 · 415 · 422 · 500) y detalle legible",
             ha="center", fontsize=7.6, color=INK2)
     # Rechazo desde validación
     arrow(ax, (xs[1] + w / 2, y), (0.16, 0.31), rad=-0.05, color="#b3261e", ls="--")
     ax.text(0.40, 0.355, "entrada rechazada", fontsize=7.2, color="#b3261e")
 
     # Registro de modelos y registro de eventos
-    box(ax, 1.06, 0.50, 0.23, 0.19, "Registro de modelos", ["modelos/<versión>/", "artefacto .onnx", "model_card.json (SHA-256,", "clases, preproceso, métricas)"], "data")
-    box(ax, 1.06, 0.26, 0.23, 0.17, "Registro de eventos", ["logs/servicio.log (JSON)", "inicio, predicción, rechazo", "sin imágenes ni nombres"], "data")
-    arrow(ax, (1.06, 0.60), (xs[3] + w / 2, y + h), rad=0.18)
-    ax.text(1.175, 0.462, "se carga al arrancar · verifica SHA-256", ha="center", fontsize=7.2, color=INK2)
-    arrow(ax, (xs[4] + w, y + 0.03), (1.06, 0.36), rad=-0.1)
+    box(ax, 1.06, 0.52, 0.23, 0.17, "Registro de eventos", ["logs/servicio.log (JSON)", "inicio, predicción, rechazo", "sin imágenes ni nombres"], "data")
+    box(ax, 1.06, 0.24, 0.23, 0.20, "Registro de modelos", ["modelos/<versión>/", "artefacto .onnx", "model_card.json (SHA-256,", "clases, preproceso, métricas)"], "data")
+    arrow(ax, (xs[4] + w, y + h - 0.03), (1.06, 0.60), rad=0.1)
+    arrow(ax, (1.06, 0.34), (xs[3] + w / 2, y), rad=-0.2)
+    ax.text(1.175, 0.205, "se carga al arrancar · verifica SHA-256", ha="center", fontsize=7.2, color=INK2)
 
     # Operación: repositorio, CI y actualización
     oy, oh = 0.02, 0.12
-    box(ax, 0.22, oy, 0.21, oh, "Repositorio GitHub", ["código, pruebas, modelos", "versionados, tags de release"], "ops")
+    box(ax, 0.22, oy, 0.21, oh, "Repositorio GitHub", ["código, pruebas, modelos", "versionados con git"], "ops")
     box(ax, 0.48, oy, 0.21, oh, "GitHub Actions (CI)", ["push / pull request: pytest", "+ prueba de humo HTTP"], "ops")
-    box(ax, 0.74, oy, 0.24, oh, "Actualización / reversión", ["git pull del tag aprobado + reinicio", "volver: MODELO_VERSION anterior"], "ops")
+    box(ax, 0.74, oy, 0.24, oh, "Actualización / reversión", ["git pull de main + reinicio", "volver: MODELO_VERSION anterior"], "ops")
     box(ax, 1.06, oy, 0.23, oh, "Optimización (offline)", ["scripts 07–10: ONNX, INT8,", "poda, comparación, publicación"], "ops")
     arrow(ax, (0.43, oy + oh / 2), (0.48, oy + oh / 2))
     arrow(ax, (0.69, oy + oh / 2), (0.74, oy + oh / 2), "si pasa", dy=0.004)
     arrow(ax, (0.86, oy + oh), (0.86, 0.17), ls="--", color=MUTED)
-    arrow(ax, (1.175, oy + oh), (1.175, 0.26), ls="--", color=MUTED)
-    ax.annotate("publica nueva versión", (1.18, 0.20), fontsize=7, color=MUTED)
+    arrow(ax, (1.175, oy + oh), (1.175, 0.198), ls="--", color=MUTED)
+    ax.annotate("publica nueva versión", (1.183, 0.155), fontsize=7, color=MUTED)
 
     out = ROOT / "outputs" / "figures" / "14_arquitectura.png"
     fig.savefig(out, dpi=170, bbox_inches="tight", facecolor="white")

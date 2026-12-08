@@ -100,7 +100,8 @@ def plot(df, lat):
               "onnx_int8_estatica": C_TL, "onnx_poda50_ft": "#1baf7a"}
     names = df.nombre.tolist()
     col = [colors[i] for i in df.id]
-    fig, axes = plt.subplots(1, 4, figsize=(16, 4.2))
+    fig, axes = plt.subplots(2, 2, figsize=(12, 7))
+    axes = axes.ravel()
     specs = [("tamano_mb", "Tamaño del archivo (MB)", "{:.1f}"), ("lat_media_ms", "Latencia media, lote 1 (ms)", "{:.1f}"),
              ("ram_pico_mb", "RAM pico del proceso (MB)", "{:.0f}"), ("f1_macro", "F1 macro en prueba", "{:.4f}")]
     for ax, (k, t, f) in zip(axes, specs):
@@ -120,7 +121,7 @@ def plot(df, lat):
             ax.set_xlim(0.3, 400)
             ax.set_xticks([0.5, 1, 2, 5, 10, 20, 50, 100], ["0,5", "1", "2", "5", "10", "20", "50", "100"])
             ax.set_title("Latencia media y p95, lote 1 (ms, escala log.)", fontsize=10.5)
-        if ax is not axes[0]:
+        if ax is axes[1] or ax is axes[3]:
             ax.set_yticklabels([])
     fig.suptitle("Comparación de variantes del modelo (CPU, 4 hilos, lote 1)", fontweight="bold")
     fig.tight_layout()

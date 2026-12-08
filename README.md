@@ -201,8 +201,9 @@ Resultados e interpretación en la sección 6.4 del informe.
 | Imágenes de ejemplo (válidas e inválidas) | `ejemplos/` |
 | Diagrama de arquitectura | `outputs/figures/14_arquitectura.png` (generado por `docs/arquitectura.py`) |
 
-Versión entregada: etiqueta `v1.0.0` del repositorio
-(https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/releases/tag/v1.0.0).
+Versión entregada: último commit de la rama `main`
+(https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/tree/main), con el
+modelo publicado `modelos/1.0.0/`.
 
 ### 10.2 Estructura añadida
 
@@ -401,11 +402,12 @@ reportó 35 errores porque evaluó en GPU con precisión mixta (fp16); en CPU fp
 1. Entrenar u optimizar la nueva variante y publicarla con `10_publicar_modelo.py` en una carpeta
    nueva `modelos/<versión>/` (cambiando `PROD_VERSION` en `src/config.py`), sin borrar la anterior.
 2. Actualizar `ejemplos/esperado.json` y abrir un pull request: la CI debe pasar en verde.
-3. Fusionar, crear la etiqueta `v<versión>` y reiniciar el servicio con `MODELO_VERSION=<versión>`.
+3. Fusionar a `main`, actualizar el equipo del vivero (`git pull`) y reiniciar el servicio con
+   `MODELO_VERSION=<versión>`.
 4. Verificar `GET /health` (versión cargada) y revisar `logs/servicio.log`.
 
 Reversión: volver a definir `MODELO_VERSION` con la versión anterior (sigue en `modelos/`) y
-reiniciar; para revertir código, `git checkout v<versión anterior>`.
+reiniciar; para revertir código, `git revert` del commit problemático (o `git checkout <commit anterior>`).
 
 ### 10.11 Acceso y seguridad
 
