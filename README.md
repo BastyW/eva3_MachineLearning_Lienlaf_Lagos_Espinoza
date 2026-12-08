@@ -1,11 +1,30 @@
-# Evaluación 3 · Deep Learning: diagnóstico de enfermedades en hojas (PlantVillage)
+# Diagnóstico de enfermedades en hojas (PlantVillage) · Evaluaciones 3 y 4
 
-**Asignatura:** Machine Learning, Unidad 3 (INACAP)
+[![CI](https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/actions/workflows/ci.yml/badge.svg)](https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/actions/workflows/ci.yml)
+
+**Asignatura:** Machine Learning (INACAP), Unidades 3 y 4
 **Equipo:** Bastián Lienlaf, Eliazar Lagos, Juan Espinoza
 
-Prototipo para una empresa agrícola o vivero: a partir de la foto de una hoja, el
-sistema indica el cultivo y si la hoja está sana o qué enfermedad presenta (38 clases).
-Se comparan dos enfoques sobre el mismo conjunto de prueba:
+A partir de la foto de una hoja, el sistema indica el cultivo y si la hoja está sana o qué
+enfermedad presenta (38 clases de PlantVillage).
+
+* **Evaluación 3** (secciones 1 a 9): se entrenan y comparan una CNN propia y MobileNetV2 con
+  transferencia de aprendizaje.
+* **Evaluación 4** (sección 10): el mejor modelo de la Evaluación 3 se exporta a ONNX, se optimiza
+  (cuantización y poda), se publica como artefacto versionado y se sirve con una API REST y una
+  página web, con pruebas automáticas e integración continua en GitHub Actions.
+
+Inicio rápido del servicio (Windows, sin GPU ni PyTorch):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-servicio.txt -r requirements-dev.txt
+.\iniciar_servicio.ps1          # abrir http://127.0.0.1:8000
+```
+
+---
+
+En la Evaluación 3 se comparan dos enfoques sobre el mismo conjunto de prueba:
 
 1. **CNN propia** entrenada desde cero (4 bloques convolucionales, 1,2 M de parámetros, entrada 128×128).
 2. **MobileNetV2 preentrenada en ImageNet** con transferencia de aprendizaje: una fase con el
@@ -13,8 +32,6 @@ Se comparan dos enfoques sobre el mismo conjunto de prueba:
 
 Además, el equipo revisa a mano una muestra de predicciones en **Label Studio**, la herramienta de
 etiquetado de la Evaluación 2 (sección 7).
-
----
 
 ## 1. Estructura
 
@@ -38,7 +55,7 @@ etiquetado de la Evaluación 2 (sección 7).
 ├── data/                        (se crea al descargar; no se incluye en el ZIP)
 ├── outputs/
 │   ├── splits/                  train.csv, val.csv, test.csv, classes.json, norm_stats.json, limpieza_log.csv
-│   ├── figures/                 todas las figuras del informe (01 … 11)
+│   ├── figures/                 figuras de los informes (01 … 11 Eva 3; 12 … 14 Eva 4)
 │   ├── metrics/                 historiales, métricas, matrices de confusión, comparación
 │   ├── models/                  pesos del mejor checkpoint de cada modelo (.pt)
 │   └── logs/                    salida completa de cada script + configuración/entorno en JSON
@@ -165,3 +182,264 @@ Resultados e interpretación en la sección 6.4 del informe.
 | Eliazar Lagos | Transferencia de aprendizaje con MobileNetV2, fase congelada y *fine-tuning* (`05_entrenar_transfer.py`); revisión manual en Label Studio; evaluación final y figuras (`06_evaluar_modelos.py`) |
 | Juan Espinoza | Recolección de datos y verificación de la fuente TFDS (`01_descargar_datos.py`); análisis exploratorio (`02_analisis_dataset.py`); README y `requirements.txt` |
 | Todo el equipo | Preparación de datos: limpieza de duplicados, partición sin fuga y aumento (`03_particionar_datos.py`); criterios de éxito; sesión conjunta de revisión en Label Studio; redacción y revisión del informe |
+
+---
+
+## 10. Evaluación 4: implementación del modelo
+
+### 10.1 Qué se entrega
+
+| Elemento | Ubicación |
+|---|---|
+| Modelo de producción (ONNX INT8 estática, 2,65 MB) | `modelos/1.0.0/plantvillage_mobilenetv2_int8_estatica_v1.0.0.onnx` |
+| Ficha del modelo (SHA-256, preprocesamiento, clases, métricas, limitaciones) | `modelos/1.0.0/model_card.json` |
+| API REST + página web | `app/` (FastAPI + ONNX Runtime) |
+| Pruebas automáticas (26) | `tests/` |
+| Integración continua | `.github/workflows/ci.yml` |
+| Variantes optimizadas y mediciones | `outputs/optimizacion/` |
+| Evidencia de pruebas del servicio y capturas | `outputs/servicio/` |
+| Imágenes de ejemplo (válidas e inválidas) | `ejemplos/` |
+| Diagrama de arquitectura | `outputs/figures/14_arquitectura.png` (generado por `docs/arquitectura.py`) |
+
+Versión entregada: etiqueta `v1.0.0` del repositorio
+(https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/releases/tag/v1.0.0).
+
+### 10.2 Estructura añadida
+
+```
+├── 07_exportar_onnx.py          exporta MobileNetV2 a ONNX y verifica consistencia con PyTorch
+├── 08_optimizar_modelos.py      cuantización INT8 dinámica y estática; poda 50 % + ajuste fino
+├── 09_comparar_variantes.py     calidad, tamaño, latencia (media/p95) y RAM; selección automática
+├── 10_publicar_modelo.py        publica la variante elegida en modelos/<versión>/ + ejemplos/
+├── 11_probar_servicio.py        cliente HTTP: 9 solicitudes válidas, 4 inválidas y latencia
+├── iniciar_servicio.ps1         arranca uvicorn
+├── requirements-servicio.txt    dependencias del servicio (sin PyTorch)
+├── requirements-dev.txt         pytest y httpx
+├── .env.example                 variables de configuración (copiar como .env)
+├── pytest.ini
+├── app/
+│   ├── main.py                  FastAPI: rutas, validación, errores, registro de eventos
+│   ├── inference.py             carga del modelo, verificación SHA-256, preprocesamiento e inferencia
+│   ├── validation.py            validación de tipo, tamaño, formato y dimensiones
+│   ├── config.py                configuración por variables de entorno
+│   └── static/index.html        página web
+├── modelos/1.0.0/               artefacto de producción + model_card.json
+├── ejemplos/                    validas/, invalidas/, esperado.json
+├── tests/                       test_modelo.py, test_api.py, conftest.py
+├── src/produccion.py            utilidades de evaluación y benchmark (pasos 07–10)
+├── src/bench_worker.py          medición aislada de latencia y RAM (un proceso por variante)
+└── docs/arquitectura.py         genera la figura 14
+```
+
+### 10.3 Instalación
+
+El servicio solo necesita `requirements-servicio.txt` (ONNX Runtime, NumPy, Pillow, FastAPI,
+Uvicorn): no requiere PyTorch, GPU ni el dataset. Probado en Windows 11 y Ubuntu (CI) con Python 3.13.
+
+```powershell
+git clone https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza.git
+cd eva3_MachineLearning_Lienlaf_Lagos_Espinoza
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-servicio.txt -r requirements-dev.txt
+```
+
+Para reproducir la optimización (pasos 07 a 10) se necesita además el entorno completo de la
+sección 2 (`requirements.txt` incluye ONNX, onnxscript y psutil) y los datos de la sección 3.
+
+### 10.4 Configuración
+
+Toda la configuración se lee de variables de entorno o de un archivo `.env` (copiar
+`.env.example`). `.env` está en `.gitignore`: las claves nunca se suben al repositorio.
+
+| Variable | Valor por defecto | Uso |
+|---|---|---|
+| `MODELO_VERSION` | `1.0.0` | carpeta de `modelos/` que se carga (permite volver a una versión anterior) |
+| `MAX_MB` | `5` | tamaño máximo del archivo |
+| `LADO_MIN_PX` / `LADO_MAX_PX` | `32` / `6000` | dimensiones aceptadas |
+| `UMBRAL_REVISION` | `0.90` | bajo esta confianza la respuesta sugiere revisión humana |
+| `ORT_HILOS` | `4` | hilos de CPU de ONNX Runtime |
+| `LOG_PATH` | `logs/servicio.log` | registro de eventos (JSON por línea, rotativo) |
+| `API_KEY` | sin definir | si se define, `POST /predict` exige la cabecera `X-API-Key` |
+
+### 10.5 Ejecución del servicio
+
+```powershell
+.\iniciar_servicio.ps1                       # http://127.0.0.1:8000, solo este equipo
+.\iniciar_servicio.ps1 -Direccion 0.0.0.0    # accesible desde la red local
+# equivalente en cualquier sistema:
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+| Ruta | Descripción |
+|---|---|
+| `GET /` | página web: arrastrar una foto y ver clase, confianza, top 3 y tiempos |
+| `POST /predict` | campo de formulario `imagen` (JPEG o PNG, máx. 5 MB) |
+| `GET /health` | estado del servicio y versión del modelo cargado |
+| `GET /version` | ficha del modelo, número de clases, umbral y límites de entrada |
+| `GET /docs` | documentación interactiva (OpenAPI) |
+
+El modelo se carga una sola vez al iniciar, se verifica su SHA-256 contra `model_card.json` y no
+se reentrena nada. Cada respuesta incluye las cabeceras `X-Request-ID` y `X-Tiempo-ms`.
+
+### 10.6 Ejemplo de solicitud y respuesta
+
+```powershell
+curl.exe -F "imagen=@ejemplos/validas/05_Potato___Late_blight.jpg;type=image/jpeg" http://127.0.0.1:8000/predict
+```
+
+```json
+{
+  "request_id": "bdde61b37154",
+  "modelo": {"version": "1.0.0", "variante": "ONNX INT8 estática"},
+  "clase": "Potato___Late_blight",
+  "clase_legible": "Potato · Late blight",
+  "cultivo": "Potato",
+  "estado": "enferma",
+  "confianza": 0.9871,
+  "top": [
+    {"clase": "Potato___Late_blight", "clase_legible": "Potato · Late blight", "probabilidad": 0.9871},
+    {"clase": "Tomato___Late_blight", "clase_legible": "Tomato · Late blight", "probabilidad": 0.0128},
+    {"clase": "Tomato___Early_blight", "clase_legible": "Tomato · Early blight", "probabilidad": 0.0}
+  ],
+  "revision_humana": false,
+  "mensaje": "Predicción con confianza alta.",
+  "tiempos_ms": {"preprocesamiento": 1.19, "modelo": 1.63, "total_servidor": 14.41}
+}
+```
+
+Entrada inválida (imagen de 16×16 px):
+
+```json
+HTTP 422
+{"error": "imagen_muy_pequena", "detalle": "La imagen mide 16x16 px; el mínimo es 32 px por lado.", "request_id": "ec7331f42ef0"}
+```
+
+Desde Python:
+
+```python
+import httpx
+with open("ejemplos/validas/01_Apple___healthy.jpg", "rb") as f:
+    r = httpx.post("http://127.0.0.1:8000/predict", files={"imagen": ("hoja.jpg", f, "image/jpeg")})
+print(r.status_code, r.json()["clase_legible"], r.json()["confianza"])
+```
+
+Validaciones y códigos de error:
+
+| Caso | HTTP | `error` |
+|---|---|---|
+| archivo vacío | 400 | `archivo_vacio` |
+| no autorizado (solo con `API_KEY`) | 401 | `no_autorizado` |
+| más de `MAX_MB` | 413 | `archivo_demasiado_grande` |
+| más de `LADO_MAX_PX` por lado | 413 | `dimensiones_excesivas` |
+| extensión distinta de .jpg/.jpeg/.png | 415 | `extension_no_permitida` |
+| tipo de contenido no permitido | 415 | `tipo_no_permitido` |
+| formato real distinto de JPEG/PNG (p. ej. GIF renombrado) | 415 | `formato_no_permitido` |
+| contenido que no es una imagen o archivo truncado | 422 | `imagen_invalida` |
+| menos de `LADO_MIN_PX` por lado | 422 | `imagen_muy_pequena` |
+| falta el campo `imagen` | 422 | `solicitud_invalida` |
+| error inesperado | 500 | `error_interno` |
+
+### 10.7 Pruebas
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v          # 26 pruebas, no requiere el servicio en marcha
+# con el servicio en marcha, demostración HTTP completa:
+$env:PYTHONIOENCODING="utf-8"; .\.venv\Scripts\python.exe 11_probar_servicio.py
+```
+
+* `tests/test_modelo.py`: ficha del modelo, carga, rechazo de un modelo alterado (SHA-256),
+  preprocesamiento, regresión contra `ejemplos/esperado.json`, lote = individual, determinismo.
+* `tests/test_api.py`: `/health`, `/version`, página web, predicciones válidas (JPEG y PNG) y todos
+  los casos inválidos de la tabla anterior, clave de API y registro sin nombres de archivo.
+* `11_probar_servicio.py` guarda en `outputs/servicio/` la tabla de solicitudes
+  (`pruebas_servicio.md/.csv/.json`) y una copia del registro de eventos.
+
+Resultado de la demostración (servicio local, Ryzen 5 7600X): 9 de 9 solicitudes válidas
+respondidas con HTTP 200 (9 clases distintas, 8 correctas; el caso difícil 09 se predice como
+Tomato healthy con confianza 0,85 y se marca para revisión humana), 4 de 4 inválidas rechazadas
+(422 o 413) y latencia de la API de 3,9 ms de media y 4,4 ms en p95 (50 solicitudes).
+
+### 10.8 Integración continua
+
+`.github/workflows/ci.yml` se ejecuta en cada `push` y `pull_request` (y a mano desde Actions):
+
+1. Instala Python 3.13 y las dependencias versionadas del servicio.
+2. Ejecuta `pytest` (carga del modelo, inferencia y entradas inválidas).
+3. Levanta el servicio con uvicorn y hace una prueba de humo HTTP (`/health`, una predicción
+   válida y una inválida que debe devolver 422).
+4. Guarda como artefacto `evidencia-ci` el reporte JUnit, las dependencias instaladas y las respuestas.
+
+### 10.9 Reproducir la optimización (pasos 07 a 10)
+
+Requiere el entorno de la sección 2, los datos y `outputs/models/mobilenetv2_ft_best.pt`.
+
+```powershell
+$env:PYTHONIOENCODING="utf-8"
+.\.venv\Scripts\python.exe 07_exportar_onnx.py       # ONNX FP32 + consistencia con PyTorch
+.\.venv\Scripts\python.exe 08_optimizar_modelos.py   # INT8 dinámica, INT8 estática, poda 50 % + ajuste
+.\.venv\Scripts\python.exe 09_comparar_variantes.py  # tabla comparativa, selección, figuras 12 y 13
+.\.venv\Scripts\python.exe 10_publicar_modelo.py     # modelos/1.0.0/ y ejemplos/
+.\.venv\Scripts\python.exe docs\arquitectura.py      # figura 14
+```
+
+Resultados en el conjunto de prueba (8.151 imágenes) y latencia en CPU (Ryzen 5 7600X, 4 hilos,
+lote 1, 20 de calentamiento + 3 × 300 mediciones):
+
+| Variante | Tamaño | F1 macro | Errores | Latencia media | p95 | RAM pico |
+|---|---|---|---|---|---|---|
+| PyTorch FP32 (Eva 3) | 9,34 MB | 0,9927 | 36 | 8,80 ms | 10,27 ms | 666,6 MB |
+| ONNX FP32 | 9,06 MB | 0,9927 | 36 | 1,88 ms | 2,66 ms | 131,0 MB |
+| ONNX INT8 dinámica | 2,46 MB | 0,9476 | 343 | 69,36 ms | 75,38 ms | 135,0 MB |
+| **ONNX INT8 estática (producción)** | **2,65 MB** | **0,9928** | 39 | **0,89 ms** | **1,17 ms** | **118,0 MB** |
+| ONNX poda 50 % + ajuste | 9,06 MB | 0,9903 | 56 | 1,92 ms | 2,74 ms | 130,6 MB |
+
+Detalle en `outputs/optimizacion/comparacion_variantes.md` y `seleccion.json`. La Evaluación 3
+reportó 35 errores porque evaluó en GPU con precisión mixta (fp16); en CPU fp32 son 36.
+
+### 10.10 Actualización del modelo y del servicio
+
+1. Entrenar u optimizar la nueva variante y publicarla con `10_publicar_modelo.py` en una carpeta
+   nueva `modelos/<versión>/` (cambiando `PROD_VERSION` en `src/config.py`), sin borrar la anterior.
+2. Actualizar `ejemplos/esperado.json` y abrir un pull request: la CI debe pasar en verde.
+3. Fusionar, crear la etiqueta `v<versión>` y reiniciar el servicio con `MODELO_VERSION=<versión>`.
+4. Verificar `GET /health` (versión cargada) y revisar `logs/servicio.log`.
+
+Reversión: volver a definir `MODELO_VERSION` con la versión anterior (sigue en `modelos/`) y
+reiniciar; para revertir código, `git checkout v<versión anterior>`.
+
+### 10.11 Acceso y seguridad
+
+* Por defecto el servicio escucha solo en `127.0.0.1`. Con `-Direccion 0.0.0.0` queda disponible
+  en la red local (`http://<IP del equipo>:8000`); para exponerlo fuera se recomienda un proxy con
+  HTTPS y definir `API_KEY`.
+* El registro (`logs/servicio.log`) guarda la hora, el identificador de la solicitud, tamaño y
+  dimensiones, clase, confianza y tiempos. No guarda imágenes ni nombres de archivo.
+* No hay credenciales en el repositorio: `API_KEY` se define solo en `.env` o en el entorno.
+
+### 10.12 Limitaciones
+
+* El modelo se entrenó con fotos de laboratorio (una hoja sobre fondo uniforme); con fotos de
+  campo la precisión puede bajar y no se midió.
+* Solo conoce las 38 clases de PlantVillage: una hoja de otro cultivo, o algo que no es una hoja,
+  recibe igualmente una de esas clases (la confianza baja ayuda a detectarlo, pero no siempre).
+* Las latencias se midieron en un único equipo (Ryzen 5 7600X); en otro hardware cambian.
+* La cuantización INT8 estática cambia 17 de 8.151 predicciones respecto del modelo original
+  (coincidencia de 99,79 %).
+* El servicio es un prototipo de un solo proceso, sin HTTPS propio ni límite de solicitudes por cliente.
+
+### 10.13 Fuentes adicionales (Evaluación 4)
+
+* ONNX (https://onnx.ai) y ONNX Runtime, incluida su guía de cuantización
+  (https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html).
+* PyTorch: `torch.onnx.export` y `torch.nn.utils.prune` (https://pytorch.org/docs/stable/).
+* FastAPI (https://fastapi.tiangolo.com), Uvicorn (https://www.uvicorn.org), Pillow,
+  pytest, httpx, psutil, GitHub Actions.
+
+### 10.14 Contribución del equipo (Evaluación 4)
+
+| Integrante | Contribución |
+|---|---|
+| Bastián Lienlaf | Exportación a ONNX y consistencia (07); cuantización y poda (08); benchmark y selección (09) |
+| Eliazar Lagos | API FastAPI, validación de entradas y registro de eventos (`app/`); página web; despliegue local y capturas |
+| Juan Espinoza | Pruebas automáticas (`tests/`), integración continua (`ci.yml`), demostración HTTP (11) y README |
+| Todo el equipo | Requisitos de inferencia, arquitectura, plan de implementación, publicación del modelo (10) e informe |
